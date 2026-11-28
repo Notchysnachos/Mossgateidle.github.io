@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5fOaRXw/J1DI0kMYI7lkxWGeW9icy211IKMh5ztHSIE=' 'sha256-3kUJRw3imQB4sILA6qP0rs8BsofKxtKoO8GylmTEh5U='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src https://fogoltmnmdabjimxsjnm.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" href="icons/icon-192.png"><meta name="theme-color" content="#e9eee8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#121815" media="(prefers-color-scheme: dark)"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mossgate"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font:14px system-ui}[hidden]{display:none!important}</style></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-LoaF3TZDWEYKxmQA7RnEhHVkogbiQPiVvwCNC4dYr2M=' 'sha256-3kUJRw3imQB4sILA6qP0rs8BsofKxtKoO8GylmTEh5U='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src https://fogoltmnmdabjimxsjnm.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" href="icons/icon-192.png"><meta name="theme-color" content="#e9eee8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#121815" media="(prefers-color-scheme: dark)"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mossgate"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font:14px system-ui}[hidden]{display:none!important}</style></head><body>
 <title>Mossgate Idle</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -855,10 +855,12 @@ const CAPEC={wc:'#6aa84f',fish:'#3d85c6',mine:'#999999',fm:'#e06666',cook:'#e691
 
 /* ---------- Prayer: bones, burying and the prayers themselves ---------- */
 mk('bbones','Big Bones','🦴',18,'misc');mk('wbones','Wyrm Bones','🦴',60,'misc');
-[['bones','Bury Bones',1,6,1.2],['bbones','Bury Big Bones',20,20,1.4],['wbones','Bury Wyrm Bones',45,55,1.6],['dragon_bone','Bury Dragon Bones',70,120,1.8]].forEach(b=>
+[['bones','Bury Bones',1,9,1.2],['bbones','Bury Big Bones',20,30,1.4],['wbones','Bury Wyrm Bones',45,83,1.6],['dragon_bone','Bury Dragon Bones',70,180,1.8]].forEach(b=>
  ACT.pray.push({id:'pray_'+b[0],n:b[1],i:'🙏',lvl:b[2],xp:b[3],t:b[4],in:{[b[0]]:1}}));
 Object.values(MONS).forEach(m=>{if(m.dg||!m.drops)return;const bi=m.drops.findIndex(x=>x[0]==='bones');if(bi<0)return;
  const t=m.cb>=60?'wbones':m.cb>=28?'bbones':null;if(t)m.drops[bi]=[t,1,1,1];});
+/* monsters drop twice as many bones (every bone type) so Prayer trains faster */
+Object.values(MONS).forEach(m=>{if(m.dg||!m.drops)return;m.drops.forEach((d,i)=>{if(['bones','bbones','wbones','dragon_bone'].includes(d[0]))m.drops[i]=[d[0],d[1],d[2]*2,d[3]*2];});});
 /* group: only one prayer per group can be on; 'all' blocks acc/str/def */
 const PRAYERS=[
  {id:'thick',n:'Thick Skin',i:'🛡️',lvl:1,dr:.05,g:'def',e:{def:.10},d:'+10% defence'},
@@ -2304,7 +2306,7 @@ const SK=n=>'mossgate-idle-slot-'+n;
 let SLOT=0;const SAVESTAT={ok:true,at:0,err:'',bak:0};
 
 /* ---------- save integrity: signed, tamper-evident saves ---------- */
-const BUILD_TS=1795799588000;
+const BUILD_TS=1795878220000;
 const SIGKEY=['mg','8f2c','-gate','Q7x','r0ot','5e1d','|idle','b9'].join('');
 const SHA_K=(()=>{const k=[];for(let n=2;k.length<64;n++){let p=true;for(let d=2;d*d<=n;d++)if(n%d===0){p=false;break;}if(p)k.push(Math.floor((Math.cbrt(n)%1)*4294967296));}return k;})();
 const SHA_H=(()=>{const h=[];for(let n=2;h.length<8;n++){let p=true;for(let d=2;d*d<=n;d++)if(n%d===0){p=false;break;}if(p)h.push(Math.floor((Math.sqrt(n)%1)*4294967296));}return h;})();
@@ -3517,13 +3519,22 @@ function drawChar(c,vis){const o=OUT[c.i],sk=hex(o.skin),LK=W3.look||{},SHC=LK.b
  if(!LK.cape){pb(bt,0,.62,-.28,.42,.54,.18,[.45,.3,.17]);pb(bt,0,.94,-.28,.46,.14,.2,[.72,.62,.44]);pb(bt,0,.36,-.28,.34,.09,.16,[.35,.23,.12]);pb(bt,0,.66,-.18,.36,.04,.03,LEA);pb(bt,-.15,.7,.17,.05,.46,.04,LEA);pb(bt,.15,.7,.17,.05,.46,.04,LEA);}
  MUTE=0;
  /* cape */
- const btc=SK_?chain(bt,T(0,.98,-.02),Sc(.74,.94,.72),T(0,-.98,0)):bt;
+ /* skinned hero: hang the cape off the model's upper spine so it follows the real back when bending */
+ const btc=SK_?chain(HKbase,HK.frame(HP,'spine_03'),T(0,-.615,-.029),Sc(.739,.94,.72)):bt;
  if(LK.cape){const CP=LK.cape,cc=CP.col,k=CP.k,cd=[cc[0]*.62,cc[1]*.62,cc[2]*.62],cl=[Math.min(1,cc[0]*1.3+.08),Math.min(1,cc[1]*1.3+.08),Math.min(1,cc[2]*1.3+.08)],tr=k==='sup'||k==='pharaoh'||k==='wave'?[1,.8,.3]:k==='ice'?[.9,.97,1]:cd,mvg=c.mv>.2,tt=c.t||0;
-  const root=chain(btc,T(0,.98,-.24),RX(.1+(mvg?.22:0)+Math.abs(la)*.15));
+  /* the cape hangs with gravity, and swings out far enough to clear the knees and feet when kneeling or crouching (firemaking, farming...) */
+  let capeA=.1+(mvg?.22:0)+Math.abs(la)*.15,capeG=-1e9;const R0=chain(btc,T(0,.95,-.27));
+  {const loc=(M,p)=>{const d=[p[0]-M[12],p[1]-M[13],p[2]-M[14]];return[0,1,2].map(j=>{const v=[M[j*4],M[j*4+1],M[j*4+2]],l2=v[0]*v[0]+v[1]*v[1]+v[2]*v[2]||1;return(d[0]*v[0]+d[1]*v[1]+d[2]*v[2])/l2;});};
+   const dl=loc(R0,[R0[12],R0[13]-1,R0[14]]);capeA=Math.max(capeA,Math.atan2(-dl[2],-dl[1])+.06);
+   if(SK_){const W_=n=>chain(HKbase,HK.frame(HP,n)),pts=[];['calf_l','calf_r','foot_l','foot_r'].forEach(n=>{const M=W_(n);pts.push([M[12],M[13],M[14]]);if(n[0]==='f'){const t=chain(M,T(0,-.04,.2));pts.push([t[12],t[13],t[14]]);}});
+    capeG=Math.min(...pts.map(p=>p[1]))-.13;
+    pts.forEach(p=>{const q=loc(R0,p);if(q[1]<-.15)capeA=Math.max(capeA,Math.atan2(.2-q[2],-q[1]));});}
+   capeA=Math.min(1.7,capeA);}
+  const root=chain(R0,RX(capeA));
   /* soft rolled collar that wraps behind the neck onto the shoulders, gathered pleats where the cape hangs, cords to a round brooch */
-  for(let q=0;q<=32;q++){const a=-2.2+q/32*4.4,ca=Math.cos(a),sa=Math.sin(a),f=1-Math.abs(a)/2.2*.35;
+  for(let q=0;q<=32;q++){const a=-1.95+q/32*3.9,ca=Math.cos(a),sa=Math.sin(a),f=1-Math.abs(a)/1.95*.35;
    ps(btc,sa*.37,.955+.02*ca,-.03-ca*.245,.17*f+.03,.055,.15*f+.03,cc);ps(btc,sa*.32,1.0+.025*ca,-.03-ca*.215,.1,.06,.09,cd);}
-  for(let q=0;q<7;q++)ps(btc,(q-3)*.1,.92,-.255,.07,.11,.03,cc);
+  for(let q=0;q<7;q++)ps(btc,(q-3)*.1,.94,-.3,.07,.11,.03,cc);
   [-1,1].forEach(sd=>{const cm=chain(btc,T(sd*.15,.97,.13),RZ(sd*.75));pb(cm,0,0,0,.025,.2,.025,tr);});
   ps(btc,0,.9,.19,.09,.09,.05,GLD_);ps(btc,0,.9,.215,.04,.04,.02,tr);
   if(k==='fire'){for(let q=0;q<7;q++){const fx=-.4+q*.133,fh=.28+.2*Math.sin(tt*8.5+q*1.9)+.08*Math.sin(tt*13+q);part('cone',chain(btc,T(fx,1.04,-.31),Sc(.11,fh,.06),RZ(.1*Math.sin(tt*5+q))),[1,.55,.1],[1,.5,.06]);part('cone',chain(btc,T(fx,1.05,-.32),Sc(.05,fh*.65,.03)),[1,.92,.5],[1,.9,.45]);}}
@@ -3535,7 +3546,10 @@ function drawChar(c,vis){const o=OUT[c.i],sk=hex(o.skin),LK=W3.look||{},SHC=LK.b
   if(k==='ban'){const gp=.6+.4*Math.sin(tt*3.5);[-.38,.38].forEach(sx=>{ps(btc,sx,1.06,-.12,.2,.13,.2,[.22,.22,.26],[.04,.04,.05]);pb(btc,sx,1.1,-.12,.24,.03,.24,[1,.82,.3],[.5*gp,.36*gp,.06]);for(let q=0;q<3;q++)part('cone',chain(btc,T(sx+(q-1)*.07*(sx>0?1:-1),1.14,-.18+q*.06),RZ(sx>0?-.5:.5),Sc(.06,.24-q*.04,.06)),[.75,.76,.82],[.15*gp,.12*gp,.08*gp]);});}
   if(k==='fur')[-.34,-.17,0,.17,.34].forEach((x,i)=>ps(btc,x,1.04,-.26+(i%2)*.04,.22,.2,.22,[.75,.7,.62]));
   const cols=[-.27,0,.27],rows=4,hl=[.46,.46,.46,.46];
-  cols.forEach((cx,ci)=>{let m=chain(root,T(cx,0,0));for(let r=0;r<rows;r++){const sw=(mvg?.26*Math.sin(tt*9+ci*1.3+r*.9):.05*Math.sin(tt*1.6+ci+r*.7))+(mvg?.16:.05)*(r+1)*.35;m=chain(m,RX(sw));
+  const swf=(ci,r)=>(mvg?.26*Math.sin(tt*9+ci*1.3+r*.9):.05*Math.sin(tt*1.6+ci+r*.7))+(mvg?.16:.05)*(r+1)*.35,gx=[0,0,0,0];
+  /* lift the lower rows off the ground together (worked out on the middle column so the three strips stay joined) */
+  if(capeG>-1e8){let m=root;for(let r=0;r<rows;r++){m=chain(m,RX(swf(1,r)));for(let it=0;it<6;it++){const e=chain(m,T(0,-hl[r],0));if(e[13]>=capeG)break;m=chain(m,RX(.25));gx[r]+=.25;}m=chain(m,T(0,-hl[r],0));}}
+  cols.forEach((cx,ci)=>{let m=chain(root,T(cx,0,0));for(let r=0;r<rows;r++){const sw=swf(ci,r)+gx[r];m=chain(m,RX(sw));
     let len=hl[r];if(r===rows-1){if(k==='rag')len*=ci===1?.5:.9;else if(k==='blood')len*=ci===1?1.5:ci===0?.7:1.1;}
     const col=r%2&&k==='wave'?cl:(r===rows-1&&k!=='skill'&&k!=='sup'?cd:cc);
     if(k==='fire'){const pu=.65+.35*Math.sin(tt*4.2+ci*1.7+r*1.1),hot=r===rows-1,cb=hot?[.5,.1,.02]:[.13,.045,.03];
