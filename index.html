@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xf1vbhDRyE7SBCB6G52ktk79gwaefWnb6eD8l7pIDNk=' 'sha256-3kUJRw3imQB4sILA6qP0rs8BsofKxtKoO8GylmTEh5U='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src https://fogoltmnmdabjimxsjnm.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" href="icons/icon-192.png"><meta name="theme-color" content="#e9eee8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#121815" media="(prefers-color-scheme: dark)"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mossgate"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font:14px system-ui}[hidden]{display:none!important}</style></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-u6ocZnkVUDgiyna24kA8pulAERY87Wtd/i/qviZK+Q4=' 'sha256-3kUJRw3imQB4sILA6qP0rs8BsofKxtKoO8GylmTEh5U='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src https://fogoltmnmdabjimxsjnm.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" href="icons/icon-192.png"><meta name="theme-color" content="#e9eee8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#121815" media="(prefers-color-scheme: dark)"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mossgate"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font:14px system-ui}[hidden]{display:none!important}</style></head><body>
 <title>Mossgate Idle</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -663,7 +663,9 @@ Object.keys(ITEMS).forEach(id=>{const it=ITEMS[id];
  const W={shield:5,helmet:3,body:9,legs:6,boots:2,gloves:2};
  Object.keys(ITEMS).forEach(id=>{const it=ITEMS[id];
   if(id.startsWith('ba_')){it.lr=['def',need(AR,it.st.def/W[it.slot],.62)];}
-  else if(id.startsWith('bw_')){const t=it.wt;if(t==='melee')it.lr=['atk',need(ML,it.st.atk+it.st.str)];else if(t==='ranged')it.lr=['rng',need(RG,it.st.rngA+it.st.rngS,.62)];else it.lr=['mag',need(MG,it.st.magA+it.st.magD,.62)];}
+  else if(id.startsWith('bw_')){const t=it.wt;if(t==='melee')it.lr=['atk',need(ML,it.st.atk+it.st.str,.8)];else if(t==='ranged')it.lr=['rng',need(RG,it.st.rngA+it.st.rngS,.62)];else it.lr=['mag',need(MG,it.st.magA+it.st.magD,.62)];}
+  /* boss weapons: only Mythic gear can ask for 99; lower rarities top out lower */
+  if(id.startsWith('bw_')&&it.lr)it.lr[1]=Math.min(it.lr[1],[75,80,85,90,99][it.rar||0]);
   if(it.lr&&it.lr[1]<=1)delete it.lr;});})();
 
 /* ===== magic gear: tomes, jewellery, elemental staves ===== */
@@ -2309,7 +2311,7 @@ const SK=n=>'mossgate-idle-slot-'+n;
 let SLOT=0;const SAVESTAT={ok:true,at:0,err:'',bak:0};
 
 /* ---------- save integrity: signed, tamper-evident saves ---------- */
-const BUILD_TS=1795905211000;
+const BUILD_TS=1795906036000;
 const SIGKEY=['mg','8f2c','-gate','Q7x','r0ot','5e1d','|idle','b9'].join('');
 const SHA_K=(()=>{const k=[];for(let n=2;k.length<64;n++){let p=true;for(let d=2;d*d<=n;d++)if(n%d===0){p=false;break;}if(p)k.push(Math.floor((Math.cbrt(n)%1)*4294967296));}return k;})();
 const SHA_H=(()=>{const h=[];for(let n=2;h.length<8;n++){let p=true;for(let d=2;d*d<=n;d++)if(n%d===0){p=false;break;}if(p)h.push(Math.floor((Math.sqrt(n)%1)*4294967296));}return h;})();
