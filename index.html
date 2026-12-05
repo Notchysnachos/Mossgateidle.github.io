@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-u6ocZnkVUDgiyna24kA8pulAERY87Wtd/i/qviZK+Q4=' 'sha256-3kUJRw3imQB4sILA6qP0rs8BsofKxtKoO8GylmTEh5U='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src https://fogoltmnmdabjimxsjnm.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" href="icons/icon-192.png"><meta name="theme-color" content="#e9eee8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#121815" media="(prefers-color-scheme: dark)"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mossgate"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font:14px system-ui}[hidden]{display:none!important}</style></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WVLBETZ7Yme2c56um3+OyeHfSvCSyk9ptNWHgA03qYE=' 'sha256-3kUJRw3imQB4sILA6qP0rs8BsofKxtKoO8GylmTEh5U='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src https://fogoltmnmdabjimxsjnm.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" href="icons/icon-192.png"><meta name="theme-color" content="#e9eee8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#121815" media="(prefers-color-scheme: dark)"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mossgate"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font:14px system-ui}[hidden]{display:none!important}</style></head><body>
 <title>Mossgate Idle</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -310,6 +310,7 @@ body.w3d{overflow:hidden;background:#a8d4ee}
 
 .tut{display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.5;overflow:auto;max-height:58vh}.tut p{margin:0}.tut .tb{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}.tdot{width:10px;height:10px;border-radius:50%;border:1px solid var(--mute);background:transparent;padding:0;cursor:pointer;flex:none}.tdot.on{background:var(--accent);border-color:var(--accent)}
 .mms{margin-top:3px;font-size:11px}.mms span{opacity:.55;margin-right:2px}.mms span.got{opacity:1;color:var(--mast);font-weight:600}
+.wl.wmonu{background:rgba(70,52,12,.85);border-color:rgba(255,214,120,.55)}.wl.wmonu b{color:#ffe3a0}
 </style>
 <canvas id="wc"></canvas><div id="wlabels"></div><div id="wfx"></div><div id="hud"></div><div id="wbd" data-a="winclose"></div><div class="app" id="app"><aside class="rail" id="rail"></aside><div class="main"><header class="top" id="top"></header><main class="page" id="page"></main></div></div>
 <div class="toasts" id="toasts" aria-live="polite"></div><div id="evt"></div><div id="modal"></div><div id="ctx"></div>
@@ -497,10 +498,10 @@ HERBS.forEach((h,k)=>{
  mk('herb_'+h[0],h[1],'🌿',R(6+k*k*6+k*8),'herb');
  [['s',PS_[k%4]],['c',PC_[(k+1)%4]]].forEach(([side,pn])=>{const id='pot_'+h[0]+'_'+side;const ty=pn[0],v=Math.round(PMAG[ty](k)*10)/10;
   mk(id,pn[1]+' Draught '+RN[k],'🧪',R(30+k*k*18+k*24),'potion',{pot:{t:ty,v,d:420}});
-  ACT.herb.push({id,n:pn[1]+' Draught '+RN[k],i:'🧪',lvl:h[2]+(side==='c'?2:0),xp:R(14+h[2]*1.6+(side==='c'?4:0)),t:3.5,in:{['herb_'+h[0]]:1,vial:1},out:{[id]:1}});});});
+  ACT.herb.push({id,n:pn[1]+' Draught '+RN[k],i:'🧪',lvl:h[2]+(side==='c'?2:0),xp:R((14+h[2]*1.6+(side==='c'?4:0))*3),t:3.5,in:{['herb_'+h[0]]:1,vial:1},out:{[id]:1}});});});
 
 mk('herb_wild','Wild Herb','🌿',4,'herb');mk('pot_wild','Novice Tonic','🧪',14,'potion',{pot:{t:'xp',v:3,d:300}});
-ACT.herb.unshift({id:'pot_wild',n:'Novice Tonic',i:'🧪',lvl:1,xp:10,t:3,in:{herb_wild:1,vial:1},out:{pot_wild:1}});
+ACT.herb.unshift({id:'pot_wild',n:'Novice Tonic',i:'🧪',lvl:1,xp:30,t:3,in:{herb_wild:1,vial:1},out:{pot_wild:1}});
 
 /* farming */
 const CROPS=[
@@ -2311,7 +2312,7 @@ const SK=n=>'mossgate-idle-slot-'+n;
 let SLOT=0;const SAVESTAT={ok:true,at:0,err:'',bak:0};
 
 /* ---------- save integrity: signed, tamper-evident saves ---------- */
-const BUILD_TS=1795906036000;
+const BUILD_TS=1796433241000;
 const SIGKEY=['mg','8f2c','-gate','Q7x','r0ot','5e1d','|idle','b9'].join('');
 const SHA_K=(()=>{const k=[];for(let n=2;k.length<64;n++){let p=true;for(let d=2;d*d<=n;d++)if(n%d===0){p=false;break;}if(p)k.push(Math.floor((Math.cbrt(n)%1)*4294967296));}return k;})();
 const SHA_H=(()=>{const h=[];for(let n=2;h.length<8;n++){let p=true;for(let d=2;d*d<=n;d++)if(n%d===0){p=false;break;}if(p)h.push(Math.floor((Math.sqrt(n)%1)*4294967296));}return h;})();
@@ -3363,7 +3364,7 @@ function iflush(){if(!IQn)return;const dm=gl.getParameter(gl.DEPTH_WRITEMASK),bl
   if(!VX){for(let i=0;i<5;i++){IX.vertexAttribDivisorANGLE(3+i,0);gl.disableVertexAttribArray(3+i);}}
   q.n=0;}
  if(VX)VX.bindVertexArrayOES(null);LM=null;IQn=0;gl.useProgram(prog);if(!dm)gl.depthMask(false);if(bl)gl.enable(gl.BLEND);if(df!==gl.LEQUAL)gl.depthFunc(df);}
-const GOLD={on:0};let MUTE=0;function part(shape,m,col,add){if(MUTE)return;if(GOLD.on){const c0=col||[1,1,1],l=.3*c0[0]+.59*c0[1]+.11*c0[2],k=.6+.55*Math.min(1,l*1.3);col=[Math.min(1,1.0*k),Math.min(1,.76*k),Math.min(1,.3*k)];add=[.16,.11,.02];}if(!progI||instOff||drawMesh.x){drawMesh(units[shape],m,col,add||CUR.add,1);return;}
+const GOLD={on:0,c:null,a:null};let MUTE=0;function part(shape,m,col,add){if(MUTE)return;if(GOLD.on){const c0=col||[1,1,1],l=.3*c0[0]+.59*c0[1]+.11*c0[2],k=.6+.55*Math.min(1,l*1.3),gc=GOLD.c||[1,.76,.3];col=[Math.min(1,gc[0]*k),Math.min(1,gc[1]*k),Math.min(1,gc[2]*k)];add=GOLD.a||[.16,.11,.02];}if(!progI||instOff||drawMesh.x){drawMesh(units[shape],m,col,add||CUR.add,1);return;}
  let q=IQ[shape];if(!q)q=IQ[shape]={d:new Float32Array(18*256),n:0};if((q.n+1)*18>q.d.length){const nd=new Float32Array(q.d.length*2);nd.set(q.d);q.d=nd;}
  const d=q.d,o=q.n*18,M=m,a=add||CUR.add;d[o]=M[0];d[o+1]=M[4];d[o+2]=M[8];d[o+3]=M[12];d[o+4]=M[1];d[o+5]=M[5];d[o+6]=M[9];d[o+7]=M[13];d[o+8]=M[2];d[o+9]=M[6];d[o+10]=M[10];d[o+11]=M[14];
  d[o+12]=col?col[0]:1;d[o+13]=col?col[1]:1;d[o+14]=col?col[2]:1;d[o+15]=a?a[0]:0;d[o+16]=a?a[1]:0;d[o+17]=a?a[2]:0;q.n++;IQn++;}
@@ -3768,7 +3769,7 @@ function drawChar(c,vis){const o=OUT[c.i],sk=hex(o.skin),LK=W3.look||{},SHC=LK.b
     LA.forEach(M=>{part('tdnH',chain(M,T(0,-.38,0),Sc(.205,.21,.205)),G0);ring(M,-.39,.17,.03,.17,G1);ring(M,-.17,.205,.02,.205,TC,TA);});
     HN.forEach(M=>{sp(M,0,-.04,.0,.115,.12,.085,G0);sp(M,0,-.1,0,.12,.035,.09,G1);});}
    else if(KG){LA.forEach(M=>{part('tdnH',chain(M,T(0,-.35,0),Sc(.18,.15,.18)),LK.gloves);ring(M,-.3,.17,.02,.17,LEA);});}
-   HK.draw(chain(HKbase,Sc(HKs,HKs,HKs)),HP,{skin:sk2,shirt:shirtC,pants:pantsC,boots:bootC,glove:LK.gloves||null,hair:hex(o.hair),hairs,x:drawMesh.x,gold:GOLD.on?[1,.78,.3]:null,add:CUR.add});
+   HK.draw(chain(HKbase,Sc(HKs,HKs,HKs)),HP,{skin:sk2,shirt:shirtC,pants:pantsC,boots:bootC,glove:LK.gloves||null,hair:hex(o.hair),hairs,x:drawMesh.x,gold:GOLD.on?(GOLD.c||[1,.78,.3]):null,add:CUR.add});
    gl.useProgram(prog);LM=null;LT[0]=NaN;LAd[0]=NaN;LAl=NaN;}
   if(c.anim==='addlog'&&c.mv<=.2&&(c._k||0)>.06&&(c._k||0)<.7){const lh2=chain(lf,T(0,-.58,.06)),rh2=chain(rf,T(0,-.58,.06)),A=[lh2[12],lh2[13],lh2[14]],Bq=[rh2[12],rh2[13],rh2[14]],dx=Bq[0]-A[0],dy=Bq[1]-A[1],dz=Bq[2]-A[2],L=Math.hypot(dx,dy,dz)||1,ex=.42/L,P1=[A[0]-dx*ex,A[1]-dy*ex,A[2]-dz*ex],P2=[Bq[0]+dx*ex,Bq[1]+dy*ex,Bq[2]+dz*ex];seg3(P1,P2,.2,[.48,.32,.18]);seg3([P1[0],P1[1]+.005,P1[2]],[P1[0]+dx*.02,P1[1]+dy*.02+.005,P1[2]+dz*.02],.24,[.82,.66,.42]);}
   if(LK.shield){const sm=c.anim==='swing'?(()=>{const hp=chain(lf,T(-.05,-.5,.2));return chain(T(hp[12],hp[13],hp[14]),RY(c.face||0),Sc(1.25*WS_,1.25*WS_,1.25*WS_),T(-.12,.05,.16),RY(.3));})():chain(lf,T(SK_?-.12:-.2,SK_?-.42:-.28,SK_?.16:.22),RY(-1.5708),Sc(WS_,WS_,WS_)),ep=LK.sep||0,K=1.05+.45*ep,col=LK.shield,tm=c.t||0,pu=.65+.35*Math.sin(tm*3.5),steel=[.74,.76,.82],gd=ep>.35?[1,.78,.25]:[.72,.62,.36],gc=[Math.min(1,col[0]*.5+.5),Math.min(1,col[1]*.5+.5),Math.min(1,col[2]*.5+.5)],GE=ep>.3?ep:0,ga=a=>GE?[gc[0]*a*GE,gc[1]*a*GE,gc[2]*a*GE]:null;
@@ -5211,7 +5212,8 @@ W3.fx=fx;
 function proj(x,y,z){const v=R.VP,w=v[3]*x+v[7]*y+v[11]*z+v[15];if(w<=.01)return null;const [W,H]=R.size;const cx=(v[0]*x+v[4]*y+v[8]*z+v[12])/w,cy=(v[1]*x+v[5]*y+v[9]*z+v[13])/w;return[(cx*.5+.5)*W,(1-(cy*.5+.5))*H,w];}
 function ensureLabels(){const h=document.getElementById('wlabels');if(!h||h.dataset.k)return;h.dataset.k=1;
  W3.ST.forEach(s=>{STB[s.id]=s;const b=document.createElement('button');b.className='wl';b.dataset.st=s.id;b.innerHTML='<i>'+((typeof SKN!=='undefined'&&SKN[s.id]&&typeof SKN[s.id].i==='string'&&SKN[s.id].i.startsWith('<svg')&&SKN[s.id].i)||(typeof E2S!=='undefined'&&E2S[s.emoji])||s.emoji)+'</i><b>'+s.name+'</b><s></s>';h.appendChild(b);labels[s.id]=b;});
- h.addEventListener('click',e=>{const b=e.target.closest('.wl');if(!b)return;openStation(b.dataset.st);});
+ {const b=document.createElement('button');b.className='wl wmonu';b.dataset.monu='1';b.innerHTML='<i>👑</i><b>'+WINNE.name+'</b><s>First to max</s>';h.appendChild(b);labels.__monu=b;}
+ h.addEventListener('click',e=>{const b=e.target.closest('.wl');if(!b)return;if(b.dataset.monu){if(typeof toast==='function')toast('👑 In honour of '+WINNE.name+', the first adventurer of Mossgate to reach 99 in every skill.','boss');return;}openStation(b.dataset.st);});
  mapInit();const mh=document.createElement('div');mh.className='wmon';mh.innerHTML='<b></b><div class="bar hp"><i></i></div>';h.appendChild(mh);mhud=mh;
  for(let i=0;i<8;i++)clouds.push({x:-80+i*24+Math.random()*10,z:-60+Math.random()*120,s:5+Math.random()*5});}
 let mm=null,mctx=null;const MR=58;
@@ -5311,6 +5313,28 @@ const STLOOK={helm:[.8,.8,.8],body:[.8,.8,.8],legs:[.8,.8,.8],boots:[.6,.6,.6],g
 function drawStatue(){const st=STB.hiscores;if(!st||Math.hypot(R.cam.tx-st.x,R.cam.tz-st.z)>60)return;STAT.x=st.x;STAT.z=st.z;STAT.face=Math.atan2(st.sx-st.x,st.sz-st.z);STAT.t=2.0;STAT._lt=2.0;
  const L0=W3.look;W3.look=STLOOK;W3._gold.on=1;try{LB.drawChar(STAT);}finally{W3._gold.on=0;W3.look=L0;}
  if(Math.random()<.06)emit(st.x+(Math.random()-.5)*1.6,2+Math.random()*2.8,st.z+(Math.random()-.5)*1.6,0,.3,0,1,.04,[1,.9,.5],[.8,.6,.2],-.1,'box');}
+/* Monument to Winnehild, the first player to max every skill: a marble statue on a stepped plinth with a gold plaque and four braziers */
+const WINNE={x:-8.6,z:11.4,name:'Winnehild'};
+const MONU={i:0,x:0,z:0,face:0,mv:0,t:1.2,anim:'channel',tool:'sword',kick:0,vis:true,statue:1,sc:1.3,y:2.35};
+const MONLOOK={helm:[.8,.8,.8],body:[.8,.8,.8],legs:[.8,.8,.8],boots:[.6,.6,.6],gloves:[.6,.6,.6],shield:null,sep:1,ep:1,wep:'sword',wr:4,wt:9,my:{helm:1,body:1,legs:1,boots:1},cape:{col:[.8,.8,.8],k:'skill',id:'s_max'},hk:'helm'};
+function drawMonument(t){const W_=WINNE;if(Math.hypot(R.cam.tx-W_.x,R.cam.tz-W_.z)>60)return;const MA=[.9,.88,.84],MB=[.72,.7,.67],DK=[.32,.3,.3],GD=[.95,.75,.25],GA=[.25,.17,.03];
+ const face=Math.atan2(-W_.x,-W_.z),B=chain(T(W_.x,0,W_.z),RY(face)),P=(sh,m,c,a)=>LB.part(sh,m,c,a);
+ P('cyl',chain(B,Sc(3.4,.22,3.4)),MB);P('cyl',chain(B,T(0,.22,0),Sc(2.9,.2,2.9)),MA);P('cyl',chain(B,T(0,.42,0),Sc(2.45,.18,2.45)),MB);
+ P('box',chain(B,T(0,.6,0),Sc(1.7,.14,1.7)),MA);P('box',chain(B,T(0,.74,0),Sc(1.4,1.36,1.4)),MA);P('box',chain(B,T(0,2.1,0),Sc(1.7,.14,1.7)),MB);P('box',chain(B,T(0,2.24,0),Sc(1.55,.11,1.55)),MA);
+ P('box',chain(B,T(0,2.07,0),Sc(1.72,.05,1.72)),GD,GA);P('box',chain(B,T(0,.72,0),Sc(1.72,.05,1.72)),GD,GA);
+ [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>{P('cyl',chain(B,T(a*.66,.74,b*.66),Sc(.16,1.36,.16)),MB);});
+ /* front plaque with a laurel wreath and a raised crown */
+ P('box',chain(B,T(0,1.05,.71),Sc(1.0,.74,.04)),DK);P('box',chain(B,T(0,1.05,.725),Sc(.92,.66,.02)),[.2,.18,.2]);
+ for(let k=0;k<4;k++)P('box',chain(B,T(0,1.27-k*.14,.74),Sc(k?.62-k*.08:.78,k?.04:.07,.012)),GD,GA);
+ for(let k=0;k<9;k++){[-1,1].forEach(sd=>{const a=.4+k*.26;P('sph',chain(B,T(sd*Math.sin(a)*.26,1.72-Math.cos(a)*.26+.1,.73),RZ(sd*a),Sc(.045,.085,.02)),[.55,.68,.35],[.06,.09,.03]);});}
+ P('box',chain(B,T(0,1.86,.73),Sc(.16,.06,.02)),GD,GA);for(let k=0;k<3;k++)P('cone',chain(B,T((k-1)*.06,1.91,.73),Sc(.04,.08,.02)),GD,GA);
+ /* braziers on the corners of the lowest step */
+ [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b],q)=>{const x=a*1.25,z=b*1.25,F=chain(B,T(x,.42,z));P('cyl',chain(F,Sc(.1,.55,.1)),DK);P('cone',chain(F,T(0,.55,0),RX(Math.PI),Sc(.34,.18,.34)),GD,GA);
+  for(let k=0;k<3;k++){const fl=.75+.3*Math.sin(t*10+q*2+k*1.7);P('cone',chain(F,T(Math.cos(k*2.1)*.06,.57,Math.sin(k*2.1)*.06),Sc(.13,.36*fl,.13)),[1,.62,.15],[.9,.4,.05]);}
+  if(Math.random()<.12){const w=chain(F,T(0,.9,0));emit(w[12],w[13],w[14],(Math.random()-.5)*.3,.9,(Math.random()-.5)*.3,.8,.03,[1,.7,.25],[1,.5,.1],-.3,'box');}});
+ MONU.x=W_.x;MONU.z=W_.z;MONU.face=face;MONU.t=1.2;MONU._lt=1.2;
+ const L0=W3.look;W3.look=MONLOOK;const G_=W3._gold;G_.on=1;G_.c=[.93,.91,.87];G_.a=[.07,.07,.07];try{LB.drawChar(MONU);}finally{G_.on=0;G_.c=null;G_.a=null;W3.look=L0;}
+ if(Math.random()<.05)emit(W_.x+(Math.random()-.5)*1.4,2.6+Math.random()*2.6,W_.z+(Math.random()-.5)*1.4,0,.25,0,1.4,.035,[1,.95,.75],[.8,.7,.4],-.1,'box');}
 function drawBats(t){const st=STB.slayer;if(!st||Math.hypot(R.cam.tx-st.x,R.cam.tz-st.z)>45)return;for(let k=0;k<6;k++){const a=t*(.5+.12*k)+k*1.05,r=3.6+.8*Math.sin(t*.7+k),y=11.5+1.2*Math.sin(t*1.3+k*2),fl=Math.sin(t*16+k*3);const bm=chain(T(st.x+Math.cos(a)*r,y,st.z+Math.sin(a)*r),RY(-a),Sc(.9,.9,.9));LB.part('sph',chain(bm,Sc(.18,.16,.26)),[.08,.07,.09]);[-1,1].forEach(sd=>LB.part('box',chain(bm,T(sd*.1,0,0),RZ(sd*fl*.8),T(sd*.24,0,0),Sc(.48,.02,.24)),[.1,.08,.11]));LB.part('sph',chain(bm,T(0,.02,.13),Sc(.03,.03,.02)),[1,.2,.1],[.9,.1,.05]);}}
 function drawLeather(t){chars.forEach(c=>{if(!c.vis||c.anim!=='sew'||c.mv)return;const f=[Math.sin(c.face),Math.cos(c.face)],r=[Math.cos(c.face),-Math.sin(c.face)],k=c._k||0,cy=c._cy||0;
  const lx=c.x+f[0]*1.0,lz=c.z+f[1]*1.0,M=chain(T(lx,1.035,lz),RY(c.face));const LT=[.62,.4,.22],LD=[.48,.3,.16];
@@ -5444,7 +5468,7 @@ function draw(ts){
  /* characters */
  const C0=S.cb&&S.acts.some(a=>a&&a.sk==='combat');
  if(heroHidden(eye)){LB.iflush();const g=R.gl;g.depthFunc(g.GREATER);g.depthMask(false);LB.setX(true);chars.forEach(ch=>{if(ch.vis&&ch.i===0)LB.drawChar(ch);});LB.setX(false);g.depthMask(true);g.depthFunc(g.LEQUAL);g.disable(g.BLEND);}
- chars.forEach(ch=>{if(ch.vis)LB.drawChar(ch);});LB.drawPet(chars[0]);{const d_=Math.min(.1,Math.max(0,t-(W3._ctl||t)));W3._ctl=t;drawChopTrees(d_,t);drawThief(t);drawBrew(t);drawAnvils(t);drawLeather(t);drawBats(t);crypMist(t);forgeFx();drawFire(t);drawStatue();}
+ chars.forEach(ch=>{if(ch.vis)LB.drawChar(ch);});LB.drawPet(chars[0]);{const d_=Math.min(.1,Math.max(0,t-(W3._ctl||t)));W3._ctl=t;drawChopTrees(d_,t);drawThief(t);drawBrew(t);drawAnvils(t);drawLeather(t);drawBats(t);crypMist(t);forgeFx();drawFire(t);drawStatue();drawMonument(t);}
  {const dtp=Math.min(.05,Math.max(0,t-pLast));pLast=t;particles(t,dtp,P0);}
  /* monster */
  const mn=R.mon;
@@ -5458,6 +5482,8 @@ function hud2d(){
   const k=Math.max(.65,Math.min(1.05,38/p[2]));if(b._d!==''){b.style.display='';b._d='';}const tr=`translate(${(p[0]/dprr).toFixed(0)}px,${(p[1]/dprr).toFixed(0)}px) translate(-50%,-100%) scale(${k.toFixed(2)})`;if(b._t!==tr){b._t=tr;b.style.transform=tr;}const zi=1000-Math.round(p[2]);if(b._z!==zi){b._z=zi;b.style.zIndex=String(zi);}
   const run=S.acts.some(a=>a&&(a.sk===s.id||(s.id==='combat'&&a.sk==='combat')||(s.id==='dungeons'&&a.sk==='dung')));if(b._r!==run){b._r=run;b.classList.toggle('run',run);}
   const sm=b._s||(b._s=b.querySelector('s'));const L2=SKN[s.id]?'Lv '+lv(s.id):'';if(sm.textContent!==L2)sm.textContent=L2;});
+  {const b=labels.__monu;if(b){const p=proj(WINNE.x,7.6,WINNE.z);if(!p||p[2]>70||p[0]<-60||p[0]>W/dprr+60||p[1]<-30||p[1]>H/dprr+30){if(b._d!=='none'){b.style.display='none';b._d='none';}}
+   else{if(b._d!==''){b.style.display='';b._d='';}const k=Math.max(.65,Math.min(1.05,38/p[2])),tr=`translate(${(p[0]/dprr).toFixed(0)}px,${(p[1]/dprr).toFixed(0)}px) translate(-50%,-100%) scale(${k.toFixed(2)})`;if(b._t!==tr){b._t=tr;b.style.transform=tr;}const zi=1000-Math.round(p[2]);if(b._z!==zi){b._z=zi;b.style.zIndex=String(zi);}}}}
  /* monster bar */
  const mn=R.mon;if(mhud){if(S.cb&&MONS[S.cb.mon]&&mn.id&&S.acts.some(a=>a&&a.sk==='combat')){const M=MONS[S.cb.mon],p=proj(mn.x,2.9*mn.sc+.6,mn.z);if(p){mhud.style.display='block';mhud.style.transform=`translate(${(p[0]/dprr).toFixed(1)}px,${(p[1]/dprr).toFixed(1)}px) translate(-50%,-100%)`;const b=mhud.querySelector('b');const tx=M.n;if(b.textContent!==tx)b.textContent=tx;mhud.querySelector('i').style.width=Math.max(0,Math.min(100,S.cb.mhp/M.hp*100))+'%';}else mhud.style.display='none';}else mhud.style.display='none';}
  /* floaters */
