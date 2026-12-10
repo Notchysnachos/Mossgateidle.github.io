@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ygBp6k6sfZjFoG1LwLNrifv2LGS5FVM4c22RngNrRXQ=' 'sha256-3kUJRw3imQB4sILA6qP0rs8BsofKxtKoO8GylmTEh5U='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src https://fogoltmnmdabjimxsjnm.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" href="icons/icon-192.png"><meta name="theme-color" content="#e9eee8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#121815" media="(prefers-color-scheme: dark)"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mossgate"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font:14px system-ui}[hidden]{display:none!important}</style></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bxjAduCdKuwy1sodDMyWh2jn8t6PVeqHIqxJ8SE0oyc=' 'sha256-3kUJRw3imQB4sILA6qP0rs8BsofKxtKoO8GylmTEh5U='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src https://fogoltmnmdabjimxsjnm.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" href="icons/icon-192.png"><meta name="theme-color" content="#e9eee8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#121815" media="(prefers-color-scheme: dark)"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mossgate"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font:14px system-ui}[hidden]{display:none!important}</style></head><body>
 <title>Mossgate Idle</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -330,6 +330,7 @@ body.w3d{overflow:hidden;background:#a8d4ee}
 #mpchat .mpx{margin-left:6px;background:none;border:0;color:#9aa;font-size:10px;cursor:pointer;padding:0;text-decoration:underline}
 #mpchat .mpf{display:flex;gap:6px}#mpchat .mpf input{flex:1;min-width:0;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;padding:6px 8px;font:13px Rubik,system-ui,sans-serif}
 #mpchat .mpn{font-size:10px;opacity:.6;margin-top:5px}#mpchat .sub{color:#c6d0c8}
+#mpchat .mpdiag{margin-top:6px;font-size:11px;color:#f0d9a0}#mpchat .mpdiag:empty{display:none}#mpchat .mplog{opacity:.7;margin:4px 0;font-family:ui-monospace,monospace;font-size:10px}
 </style>
 <canvas id="wc"></canvas><div id="wlabels"></div><div id="wfx"></div><div id="hud"></div><div id="wbd" data-a="winclose"></div><div class="app" id="app"><aside class="rail" id="rail"></aside><div class="main"><header class="top" id="top"></header><main class="page" id="page"></main></div></div>
 <div class="toasts" id="toasts" aria-live="polite"></div><div id="evt"></div><div id="modal"></div><div id="ctx"></div>
@@ -2331,7 +2332,7 @@ const SK=n=>'mossgate-idle-slot-'+n;
 let SLOT=0;const SAVESTAT={ok:true,at:0,err:'',bak:0};
 
 /* ---------- save integrity: signed, tamper-evident saves ---------- */
-const BUILD_TS=1796938676000;
+const BUILD_TS=1796939144000;
 const SIGKEY=['mg','8f2c','-gate','Q7x','r0ot','5e1d','|idle','b9'].join('');
 const SHA_K=(()=>{const k=[];for(let n=2;k.length<64;n++){let p=true;for(let d=2;d*d<=n;d++)if(n%d===0){p=false;break;}if(p)k.push(Math.floor((Math.cbrt(n)%1)*4294967296));}return k;})();
 const SHA_H=(()=>{const h=[];for(let n=2;h.length<8;n++){let p=true;for(let d=2;d*d<=n;d++)if(n%d===0){p=false;break;}if(p)h.push(Math.floor((Math.sqrt(n)%1)*4294967296));}return h;})();
@@ -6476,7 +6477,8 @@ boot();
 /* ---------- multiplayer town: see other players and chat, through Supabase Realtime (presence + broadcast).
    Display only: nothing another player sends can change your save. ---------- */
 const MPT='realtime:mossgate-town',MPSL=['weapon','helmet','body','legs','boots','gloves','shield','cape'];
-const MP={ws:null,st:'off',ref:0,jref:null,hb:null,rt:null,retry:0,joined:false,peers:new Map(),chat:[],lastTrack:0,sig:'',lastSend:0,unread:0,open:false,seen:{},err:''};
+const MP={ws:null,st:'off',ref:0,jref:null,hb:null,rt:null,retry:0,joined:false,peers:new Map(),chat:[],lastTrack:0,sig:'',lastSend:0,unread:0,open:false,seen:{},err:'',priv:true,opened:false,log:[]};
+const mpLog=t=>{MP.log.push(new Date().toTimeString().slice(0,8)+' '+t);if(MP.log.length>8)MP.log.shift();};
 W3.MP=MP;
 const mpWanted=()=>{try{return localStorage.getItem('mossgate-mp')!=='off';}catch(e){return true;}};
 const mpMuted=()=>{try{return JSON.parse(localStorage.getItem('mossgate-mute')||'[]');}catch(e){return[];}};
@@ -6488,20 +6490,25 @@ const mpFilter=t=>String(t).replace(MPBAD,w=>w[0]+'*'.repeat(w.length-1));
 function mpSend(o){if(MP.ws&&MP.ws.readyState===1){try{MP.ws.send(JSON.stringify(o));}catch(e){}}}
 function mpConnect(){if(MP.ws||!S||!mpWanted()||typeof hsReady!=='function'||!hsReady()||typeof WebSocket==='undefined')return;
  let ws;try{ws=new WebSocket(HS.url.replace(/^http/,'ws').replace(/\/+$/,'')+'/realtime/v1/websocket?apikey='+encodeURIComponent(HS.key)+'&vsn=1.0.0');}catch(e){mpRetry();return;}
- MP.ws=ws;MP.st='connecting';MP.err='';
- ws.onopen=()=>{MP.jref=String(++MP.ref);mpSend({topic:MPT,event:'phx_join',payload:{config:{broadcast:{self:false,ack:false},presence:{key:mpId()},private:true},access_token:HS.key},ref:MP.jref,join_ref:MP.jref});
+ MP.ws=ws;MP.st='connecting';MP.opened=false;mpLog('connecting'+(MP.priv?'':' (public)'));
+ ws.onopen=()=>{MP.opened=true;mpLog('server reached, joining town');MP.jref=String(++MP.ref);mpSend({topic:MPT,event:'phx_join',payload:{config:{broadcast:{self:false,ack:false},presence:{key:mpId()},private:MP.priv},access_token:HS.key},ref:MP.jref,join_ref:MP.jref});
   clearInterval(MP.hb);MP.hb=setInterval(()=>mpSend({topic:'phoenix',event:'heartbeat',payload:{},ref:String(++MP.ref)}),25000);};
- ws.onmessage=e=>{let m;try{m=JSON.parse(e.data);}catch(x){return;}try{mpOn(m);}catch(x){}};
- ws.onerror=()=>{};ws.onclose=()=>{if(MP.ws!==ws)return;mpCleanup();mpRetry();};}
-function mpCleanup(){clearInterval(MP.hb);MP.hb=null;MP.ws=null;MP.joined=false;MP.st='off';MP.peers.forEach((v,k)=>W3.mpDel&&W3.mpDel(k));MP.peers.clear();mpPaint();}
-function mpRetry(){if(!mpWanted())return;MP.retry=Math.min(6,MP.retry+1);MP.st='retry';clearTimeout(MP.rt);MP.rt=setTimeout(()=>{MP.rt=null;mpConnect();},1000*Math.pow(2,MP.retry));mpPaint();}
+ ws.onmessage=e=>{let m;try{m=JSON.parse(e.data);}catch(x){return;}try{mpOn(m);}catch(x){mpLog("error: "+String(x&&x.message).slice(0,80));}};
+ ws.onerror=()=>{};ws.onclose=e=>{if(MP.ws!==ws)return;if(!MP.opened){MP.err='Could not reach the town server (blocked by the website, a browser extension, or offline). Code '+(e&&e.code);}else if(!MP.joined&&!MP.err)MP.err='Server closed the connection (code '+(e&&e.code)+(e&&e.reason?', '+e.reason:'')+')';mpLog('closed '+(e&&e.code));mpCleanup();mpRetry();};}
+function mpCleanup(){clearInterval(MP.hb);MP.hb=null;MP.ws=null;MP.joined=false;if(MP.st!=='error')MP.st='off';MP.peers.forEach((v,k)=>W3.mpDel&&W3.mpDel(k));MP.peers.clear();mpPaint();}
+function mpRetry(){if(!mpWanted())return;MP.retry=Math.min(6,MP.retry+1);if(MP.st!=='error')MP.st='retry';clearTimeout(MP.rt);MP.rt=setTimeout(()=>{MP.rt=null;mpConnect();},1000*Math.pow(2,MP.retry));mpPaint();}
 function mpStop(){clearTimeout(MP.rt);MP.rt=null;const w=MP.ws;MP.ws=null;if(w){try{w.onclose=null;w.close();}catch(e){}}mpCleanup();}
-function mpSetOn(on){try{localStorage.setItem('mossgate-mp',on?'on':'off');}catch(e){}if(on){MP.retry=0;mpConnect();}else mpStop();mpPaint();}
+function mpSetOn(on){try{localStorage.setItem('mossgate-mp',on?'on':'off');}catch(e){}if(on){MP.retry=0;MP.st='off';MP.err='';MP.priv=true;mpStop();mpConnect();}else mpStop();mpPaint();}
 W3.mpSetOn=mpSetOn;
 function mpOn(m){
  if(m.topic!==MPT)return;
- if(m.event==='phx_reply'&&m.ref===MP.jref){if(m.payload&&m.payload.status==='ok'){MP.joined=true;MP.key=mpId();MP.st='on';MP.retry=0;MP.sig='';MP.lastTrack=0;mpTrack();}else{MP.st='error';MP.err=String((m.payload&&m.payload.response&&(m.payload.response.reason||m.payload.response.message))||'join refused').slice(0,120);}mpPaint();return;}
- if(m.event==='phx_error'||m.event==='phx_close'){if(MP.ws){try{MP.ws.close();}catch(e){}}return;}
+ if(m.event==='phx_reply'&&m.ref===MP.jref){if(m.payload&&m.payload.status==='ok'){MP.joined=true;MP.key=mpId();MP.st='on';MP.err='';MP.retry=0;MP.sig='';MP.lastTrack=0;mpLog('joined the town'+(MP.priv?'':' (public)'));mpTrack();}
+  else{const why=String((m.payload&&m.payload.response&&(m.payload.response.reason||m.payload.response.message||JSON.stringify(m.payload.response)))||'join refused').slice(0,160);mpLog('join refused: '+why);
+   /* private channel refused (setup SQL not run yet): try the public channel once before giving up */
+   if(MP.priv){MP.priv=false;MP.err='';const w=MP.ws;MP.ws=null;try{w.onclose=null;w.close();}catch(e){}mpCleanup();MP.retry=0;setTimeout(mpConnect,300);return;}
+   MP.st='error';MP.err='The town refused to let you in: '+why;}mpPaint();return;}
+ if(m.event==='system'&&m.payload&&m.payload.status==='error'){mpLog('server: '+String(m.payload.message||'error').slice(0,120));}
+ if(m.event==='phx_error'||m.event==='phx_close'){mpLog(m.event);if(MP.ws){try{MP.ws.close();}catch(e){}}return;}
  if(m.event==='presence_state'){mpPres(m.payload||{},{});return;}
  if(m.event==='presence_diff'){mpPres((m.payload&&m.payload.joins)||{},(m.payload&&m.payload.leaves)||{});return;}
  if(m.event==='broadcast'&&m.payload&&m.payload.event==='chat')mpRecvChat(m.payload.payload);}
@@ -6527,21 +6534,23 @@ function mpMute(id){const l=mpMuted();if(!l.includes(id))l.push(id);try{localSto
 /* ---------- chat panel ---------- */
 let mpEl=null;
 function mpBuild(){if(mpEl)return;mpEl=document.createElement('div');mpEl.id='mpchat';
- mpEl.innerHTML='<button class="mpt" type="button"><span class="mpd"></span><b>Town</b><s></s><i></i></button><div class="mpb"><div class="mpl"></div><form class="mpf"><input maxlength="120" placeholder="Say something to the town…" autocomplete="off"><button class="btn pri sm">Send</button></form><div class="mpn"></div></div>';
+ mpEl.innerHTML='<button class="mpt" type="button"><span class="mpd"></span><b>Town</b><s></s><i></i></button><div class="mpb"><div class="mpl"></div><form class="mpf"><input maxlength="120" placeholder="Say something to the town…" autocomplete="off"><button class="btn pri sm">Send</button></form><div class="mpn"></div><div class="mpdiag"></div></div>';
  document.body.appendChild(mpEl);
  mpEl.querySelector('.mpt').addEventListener('click',()=>{MP.open=!MP.open;if(MP.open)MP.unread=0;mpPaint(true);if(MP.open)setTimeout(()=>{const i=mpEl.querySelector('input');if(i&&window.innerWidth>700)i.focus();},30);});
  mpEl.querySelector('.mpf').addEventListener('submit',e=>{e.preventDefault();const i=mpEl.querySelector('input'),er=mpSay(i.value);if(er){if(typeof toast==='function')toast(er,'warn');}else i.value='';});
  mpEl.querySelector('.mpl').addEventListener('click',e=>{const b=e.target.closest('[data-mute]');if(!b)return;const p=MP.chat.find(c=>c.id===b.dataset.mute);mpMute(b.dataset.mute);if(typeof toast==='function')toast('Muted '+(p?p.n:'player')+'. You can unmute everyone in Settings.','info');});
+ mpEl.querySelector('.mpdiag').addEventListener('click',e=>{if(e.target.closest('[data-mpretry]')){mpSetOn(true);mpPaint(true);}});
  mpEl.addEventListener('keydown',e=>e.stopPropagation());}
 let mpLast='';
 function mpPaint(force){if(!mpEl)return;const n=MP.peers.size+(MP.joined?1:0),off=!mpWanted();
  mpEl.classList.toggle('open',MP.open);mpEl.classList.toggle('off',off);
- const sTxt=off?'off':MP.joined?n+' online':MP.st==='error'?'unavailable':'connecting…';const s=mpEl.querySelector('.mpt s');if(s.textContent!==sTxt)s.textContent=sTxt;
+ const sTxt=off?'off':MP.joined?n+' online':MP.st==='error'||MP.err?'unavailable':'connecting…';const s=mpEl.querySelector('.mpt s');if(s.textContent!==sTxt)s.textContent=sTxt;
  const u=mpEl.querySelector('.mpt i'),uT=MP.unread?String(Math.min(99,MP.unread)):'';if(u.textContent!==uT)u.textContent=uT;
  mpEl.querySelector('.mpd').className='mpd'+(MP.joined?' on':'');
- if(!MP.open)return;const key=MP.chat.length+'|'+(MP.chat.length?MP.chat[MP.chat.length-1].t:0)+'|'+sTxt;if(!force&&key===mpLast)return;mpLast=key;
+ if(!MP.open)return;const key=MP.chat.length+'|'+(MP.chat.length?MP.chat[MP.chat.length-1].t:0)+'|'+sTxt+'|'+MP.log.join()+MP.err;if(!force&&key===mpLast)return;mpLast=key;
  const L=mpEl.querySelector('.mpl');L.innerHTML=MP.chat.length?MP.chat.map(c=>`<div class="mpm${c.mine?' me':''}"><b>${mpEsc(c.n)}</b> ${mpEsc(c.m)}${c.mine?'':`<button class="mpx" data-mute="${mpEsc(c.id)}" title="Mute this player">mute</button>`}</div>`).join(''):`<div class="sub">${off?'Multiplayer is switched off in Settings.':MP.joined?'No messages yet. Say hello!':MP.st==='error'?'The town server refused the connection'+(MP.err?' ('+mpEsc(MP.err)+')':'')+'.':'Connecting to the town…'}</div>`;L.scrollTop=L.scrollHeight;
- mpEl.querySelector('.mpn').textContent='Be kind. Chat is public; tap mute next to a message to hide that player.';}
+ mpEl.querySelector('.mpn').textContent='Be kind. Chat is public; tap mute next to a message to hide that player.';
+ const dg=mpEl.querySelector('.mpdiag');dg.innerHTML=MP.joined?'':`<div><b>Status:</b> ${mpEsc(MP.err||(typeof hsReady==='function'&&!hsReady()?'This build has no server address.':MP.st==='connecting'?'Connecting…':'Waiting to retry…'))}</div><div class="mplog">${MP.log.map(mpEsc).join('<br>')}</div><button class="btn sm" data-mpretry="1">Retry now</button>`;}
 /* start once a save is loaded, keep presence fresh */
 setInterval(()=>{if(!S)return;mpBuild();if(MP.joined&&MP.key!==mpId()){mpStop();MP.chat=[];}if(!MP.ws&&!MP.rt&&mpWanted())mpConnect();mpTrack();mpPaint();},1000);
 function __df(o){if(o&&typeof o==="object"&&!Object.isFrozen(o)){Object.freeze(o);Object.getOwnPropertyNames(o).forEach(function(k){try{__df(o[k]);}catch(e){}});}}
